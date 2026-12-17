@@ -62,6 +62,8 @@ alias cp="cp -i"
 alias mv="mv -i"
 alias rm="rm -i"
 
+alias nrd="npm run dev"
+
 # -------------------------
 # FUNCTIONS
 # -------------------------
@@ -73,5 +75,17 @@ tmn() { tmux attach -t "${1:?Usage: tmn <session>}" 2>/dev/null || tmux new -s "
 # -------------------------
 # TOOLS
 # -------------------------
+
 command -v fzf      >/dev/null && eval "$(fzf --zsh)"
 command -v starship >/dev/null && eval "$(starship init zsh)"
+alias hh="herdr"
+
+
+# fnm
+FNM_PATH="/opt/homebrew/opt/fnm/bin"
+if [ -d "$FNM_PATH" ]; then
+  eval "$(fnm env --shell zsh)"
+fi
+
+# Machine-local settings and secrets (not versioned)
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local

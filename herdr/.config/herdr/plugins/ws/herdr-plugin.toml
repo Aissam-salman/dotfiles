@@ -1,0 +1,48 @@
+id = "local.ws"
+name = "Workspaces"
+version = "0.1.0"
+min_herdr_version = "0.9.0"
+description = "Recent workspaces picker: park (save + close) and restore workspaces with layout, commands and Claude sessions"
+platforms = ["macos", "linux"]
+
+[[panes]]
+id = "picker"
+title = "Workspaces"
+placement = "popup"
+width = "70%"
+height = "60%"
+command = ["sh", "-c", "exec python3 ws.py picker"]
+
+[[actions]]
+id = "park"
+title = "Park workspace (save layout + close)"
+contexts = ["workspace"]
+command = ["sh", "-c", "exec python3 ws.py park"]
+
+[[events]]
+on = "workspace.focused"
+command = ["sh", "-c", "exec python3 ws.py touch"]
+
+[[events]]
+on = "workspace.created"
+command = ["sh", "-c", "exec python3 ws.py touch"]
+
+[[actions]]
+id = "picker"
+title = "Open recent workspaces picker"
+contexts = ["workspace"]
+command = ["sh", "-c", "exec \"$HERDR_BIN_PATH\" plugin pane open --plugin local.ws --entrypoint picker"]
+
+[[panes]]
+id = "history"
+title = "Claude history"
+placement = "popup"
+width = "90%"
+height = "85%"
+command = ["sh", "-c", "exec \"$HOME/.local/bin/cclog\" --pane \"$(cat \"$HERDR_PLUGIN_STATE_DIR/history-pane\" 2>/dev/null)\""]
+
+[[actions]]
+id = "history"
+title = "Claude history of the focused pane"
+contexts = ["workspace"]
+command = ["sh", "-c", "printf %s \"$HERDR_PANE_ID\" > \"$HERDR_PLUGIN_STATE_DIR/history-pane\" && exec \"$HERDR_BIN_PATH\" plugin pane open --plugin local.ws --entrypoint history"]

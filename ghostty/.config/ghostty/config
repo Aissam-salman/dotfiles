@@ -2,18 +2,24 @@
 
 # Thème qui suit le mode clair/sombre du système
 window-theme = system
-theme = light:Catppuccin Latte, dark:Catppuccin Mocha
+# Thèmes custom dans ./themes : chacun définit sa propre opacité
+# (opacité forte en clair, transparence en sombre)
+theme = light:Latte Opaque, dark:Mocha Transparent
 
-background-opacity = 0.78
+# Flou derrière la transparence : le fond d'écran ne gêne plus la lecture
+background-blur = 20
+
 window-padding-x = 30
 window-padding-y = 30
 unfocused-split-opacity = 0.7
 
 font-family = JetBrainsMono Nerd Font
-font-size = 14
+font-size = 16
 
 cursor-style = block
 cursor-style-blink = true
+# Traînée derrière le curseur quand il saute (shader custom)
+custom-shader = shaders/cursor_trail.glsl
 
 mouse-scroll-multiplier = 2
 shell-integration-features = cursor,sudo,title

@@ -2,41 +2,37 @@
 
 Source de vérité de ma config macOS. Chaque dossier reproduit l'arborescence de `$HOME`.
 
-```
-dotfiles/
-├── ghostty/   ~/.config/ghostty/config
-├── lazygit/   ~/.config/lazygit/config.yml
-├── nvim/      ~/.config/nvim            (submodule kickstart.nvim)
-├── starship/  ~/.config/starship.toml
-├── tmux/      ~/.tmux.conf, ~/.config/tmux-sessionizer, ~/.local/scripts
-└── zsh/       ~/.zshrc                  (oh-my-zsh + starship)
-```
+| Dossier | Contenu |
+|---|---|
+| `ghostty/` | Terminal : config, thèmes clair et sombre, shader de curseur |
+| `herdr/` | Multiplexeur (à la place de tmux) et mon plugin de workspaces |
+| `nvim/` | Neovim, basé sur kickstart : C/C++, Rust, web |
+| `zed/` | Zed, pour le web, en mode vim |
+| `zsh/` | zsh + oh-my-zsh, prompt starship |
+| `starship/` | Prompt |
+| `git/` | Config git, diffs avec delta |
+| `lazygit/`, `btop/` | Outils terminal |
+| `hammerspoon/` | Raccourcis macOS |
+| `tmux/` | Config tmux et scripts de session |
+| `Brewfile` | Paquets et applications Homebrew |
+
+L'ancienne config Linux est sur la branche `main`.
 
 ## Installation
 
 ```bash
-# outils
-brew install neovim tmux starship lazygit fzf
+git clone -b macos https://github.com/Aissam-salman/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+brew bundle                # paquets et applications
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-
-# dotfiles
-git clone --recurse-submodules -b macos https://github.com/Aissam-salman/dotfiles.git ~/dotfiles
+./dev-env --dry            # voir ce qui sera copié
+./dev-env                  # copier (écrase les configs existantes)
 ```
 
-Puis copier les configs (écrase celles existantes) :
-
-```bash
-./dev-env --dry   # voir ce qui sera copié
-./dev-env
-```
-
-Pour ajouter un dossier, l'ajouter à `packages` dans `dev-env`.
-
-Dans tmux, `prefix + I` installe les plugins.
+Adapter ensuite le nom et l'email dans `~/.gitconfig`. Les secrets vont dans `~/.zshrc.local`, chargé par `.zshrc` et jamais versionné.
 
 ## Raccourcis
 
-- `Ctrl+F` dans zsh : chercher un dossier dans ~/Work, ~/.config, ~/dotfiles (fzf)
-- tmux `prefix + f` : tmux-sessionizer
-- tmux `prefix + s` : changer de session, `prefix + X` : tuer une session
+- `Ctrl+F` dans zsh : chercher un dossier dans `~/Work`, `~/.config`, `~/dotfiles` (fzf)
+- herdr `prefix + s` : workspaces récents, `prefix + Q` : ranger un workspace
+- `Cmd+Shift+Entrée` : ouvrir Ghostty

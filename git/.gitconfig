@@ -1,0 +1,21 @@
+[user]
+	name = Aissam-salman
+	email = nasawi.lmj@gmail.com
+[merge]
+	tool = zed
+[mergetool "zed"]
+	cmd = /Applications/Zed.app/Contents/MacOS/cli --wait \"$MERGED\"
+	trustExitCode = false
+[mergetool]
+	keepBackup = false
+[core]
+	pager = delta
+	ignorecase = false
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	line-numbers = true
+	side-by-side = true
+[init]
+	defaultBranch = main

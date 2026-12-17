@@ -4,7 +4,7 @@
 # Usage: ./dev-env [--dry]
 
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-packages=(ghostty lazygit nvim starship tmux zsh)
+packages=(btop ghostty git hammerspoon herdr lazygit nvim starship tmux zed zsh)
 dry="0"
 
 while [[ $# -gt 0 ]]; do
@@ -36,7 +36,12 @@ copy_entry() {
             [[ -e $child ]] && copy_entry "$child" "$to/$(basename "$child")"
         done
     elif [[ -d $from ]]; then
-        execute rsync -a --delete --exclude .git "$from/" "$to/"
+        # Only nvim is mirrored: other apps keep local state next to their config
+        if [[ $(basename "$from") == "nvim" ]]; then
+            execute rsync -a --delete --exclude .git "$from/" "$to/"
+        else
+            execute rsync -a "$from/" "$to/"
+        fi
     else
         execute cp -a "$from" "$to"
     fi

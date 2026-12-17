@@ -1,0 +1,51 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      // "shift shift": "file_finder::Toggle"
+    },
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      // "j k": "vim::NormalBefore"
+    },
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-0": "project_panel::ToggleFocus"
+    }
+  },
+  {
+    // Overrides the default pane::ActivateLastItem, which wins over Workspace
+    "context": "Pane",
+    "bindings": {
+      "ctrl-0": "project_panel::ToggleFocus"
+    }
+  },
+  {
+    // Accept completions with ctrl-y only; tab/enter keep their normal behavior
+    "context": "Editor && showing_completions",
+    "bindings": {
+      "ctrl-y": "editor::ConfirmCompletion",
+      "enter": "editor::Newline",
+      "tab": "editor::Tab"
+    }
+  },
+  {
+    // Space as leader in vim normal/visual mode
+    "context": "VimControl && !menu",
+    "bindings": {
+      "space s f": "file_finder::Toggle",
+      "space space": "tab_switcher::Toggle"
+    }
+  }
+]
